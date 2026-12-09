@@ -679,15 +679,10 @@ h3 { font-size:var(--type-h3); line-height:1.16; letter-spacing:-.025em; }
 .onboarding-feature .transformation { align-items: start; }
 .onboarding-feature .transform-copy h2 { max-width: 17ch; }
 .design-compare .compare-toggle { margin-top: 2px; }
-.design-compare .compare-toggle label { display: inline-grid; min-height: 44px; margin: 0; padding: 8px 18px; place-items: center; font-weight: 650; }
-#setup-before:checked ~ .compare-toggle [for="setup-before"],
-#setup-after:checked ~ .compare-toggle [for="setup-after"] { background: var(--ink); color: white; border-color: var(--ink); }
-#setup-before:focus-visible ~ .compare-toggle [for="setup-before"],
-#setup-after:focus-visible ~ .compare-toggle [for="setup-after"] { outline: 2px solid #a56137; outline-offset: 3px; }
-.compare-stage { display: grid; padding-top: 14px; }
-.setup-view { visibility: hidden; display: grid; grid-area: 1 / 1; grid-template-rows: subgrid; grid-row: 1 / span 2; gap: 0; min-width: 0; margin: 0; background: #f6f5f2; border-radius: 10px; overflow: hidden; }
-#setup-before:checked ~ .compare-stage .setup-view--before,
-#setup-after:checked ~ .compare-stage .setup-view--after { visibility: visible; }
+.design-compare .compare-toggle button { min-height: 44px; padding: 8px 18px; font-weight: 650; }
+.compare-stage { display: block; padding-top: 14px; }
+.setup-view { visibility: visible; display: block; min-width: 0; margin: 0; background: #f6f5f2; border-radius: 10px; overflow: hidden; }
+.setup-view[hidden] { display: none !important; }
 .setup-media { display: grid; place-items: center; min-height: clamp(240px, 30vw, 420px); padding: clamp(10px, 2vw, 24px); }
 .setup-media a { display: grid; place-items: center; width: 100%; }
 .setup-media img { display: block; width: 100%; height: clamp(214px, 27vw, 380px); object-fit: contain; }

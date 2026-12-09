@@ -14,6 +14,15 @@ const heroSlider=document.querySelector('#hero-project-slider'), heroSlides=[...
 let heroCurrent=0;
 function showHeroSlide(index){if(!heroSlider||!heroSlides.length)return;heroCurrent=(index+heroSlides.length)%heroSlides.length;heroSlides[heroCurrent].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest',inline:'nearest'});heroSlides.forEach((slide,i)=>slide.classList.toggle('is-active',i===heroCurrent));heroDots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===heroCurrent)));}
 document.querySelectorAll('[data-hero-slide]').forEach(button=>button.addEventListener('click',()=>showHeroSlide(heroCurrent+(button.dataset.heroSlide==='next'?1:-1))));heroDots.forEach(dot=>dot.addEventListener('click',()=>showHeroSlide(Number(dot.dataset.heroIndex))));
+document.querySelectorAll('.design-compare').forEach(compare=>{
+    const choices=[...compare.querySelectorAll('[data-compare-choice]')];
+    const panels=[...compare.querySelectorAll('[data-compare-panel]')];
+    choices.forEach(button=>button.addEventListener('click',()=>{
+        const selected=button.dataset.compareChoice;
+        choices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)));
+        panels.forEach(panel=>{panel.hidden=panel.dataset.comparePanel!==selected;});
+    }));
+});
 const menuButton=document.querySelector('.menu-toggle'), mobileMenu=document.querySelector('#mobile-menu');
 if(menuButton&&mobileMenu){menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));mobileMenu.classList.toggle('is-open',open)});}
 const categoryButtons=[...document.querySelectorAll('[data-work-filter]')], workCards=[...document.querySelectorAll('[data-project]')], search=document.querySelector('#work-search'), count=document.querySelector('#work-count');
