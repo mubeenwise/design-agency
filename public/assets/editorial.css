@@ -715,3 +715,14 @@ h3 { font-size:var(--type-h3); line-height:1.16; letter-spacing:-.025em; }
 @media (prefers-reduced-motion: reduce) {
   .delivery-route .delivery-highlight { animation: none; stroke-dashoffset: 0; }
 }
+
+/* Keep the onboarding comparison compact at desktop and browser zoom sizes. */
+.onboarding-feature .design-compare { padding: clamp(18px, 2vw, 26px); }
+.onboarding-feature .compare-stage { padding-top: 16px; }
+.onboarding-feature .setup-media { min-height: clamp(250px, 24vw, 340px); padding: 12px 18px; }
+.onboarding-feature .setup-media img { height: clamp(220px, 22vw, 300px); }
+.onboarding-feature .setup-view figcaption { padding: 8px 16px 14px; }
+@media (max-width: 680px) {
+  .onboarding-feature .setup-media { min-height: 250px; padding: 12px; }
+  .onboarding-feature .setup-media img { height: 230px; }
+}
