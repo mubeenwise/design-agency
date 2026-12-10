@@ -102,13 +102,119 @@ const logoTrack = document.querySelector('.logo-marquee .client-logos');
 if (logoTrack) {
   [...logoTrack.children].forEach(item => { const clone=item.cloneNode(true); clone.setAttribute('aria-hidden','true'); clone.querySelectorAll('a').forEach(a=>a.tabIndex=-1); if(clone.matches('a')) clone.tabIndex=-1; logoTrack.append(clone); });
 }
-// A field of dots responds gently to pointer movement and respects reduced motion.
-const heroCanvas=document.querySelector('.studio-hero-particles');
-if(heroCanvas && !matchMedia('(prefers-reduced-motion: reduce)').matches){
- const hero=heroCanvas.parentElement, ctx=heroCanvas.getContext('2d'); let w=0,h=0,pointer={x:-1000,y:-1000},frame=0;
- const resize=()=>{w=hero.clientWidth;h=hero.clientHeight;const ratio=Math.min(devicePixelRatio||1,2);heroCanvas.width=w*ratio;heroCanvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0)};
- resize();window.addEventListener('resize',resize,{passive:true});
- hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top}},{passive:true});
- hero.addEventListener('pointerleave',()=>{pointer={x:-1000,y:-1000}},{passive:true});
- const draw=()=>{ctx.clearRect(0,0,w,h);frame+=.012;const gap=19;for(let y=12;y<h;y+=gap){for(let x=12;x<w;x+=gap){let wave=Math.sin(x*.009+y*.013+frame)*5;let dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);let force=Math.max(0,1-dist/115)*15;ctx.fillStyle='rgba(82,101,232,.34)';ctx.beginPath();ctx.arc(x+(dist?dx/dist*force:0),y+wave+(dist?dy/dist*force:0),1.45,0,Math.PI*2);ctx.fill();}}requestAnimationFrame(draw)};draw();
+// Rotate the dot grid in canvas coordinates so the pointer still tracks the artwork.
+const heroCanvas = document.querySelector('.studio-hero-particles');
+const heroContext = heroCanvas?.getContext('2d');
+
+if (heroContext) {
+    const field = heroCanvas.parentElement;
+    const hero = field.closest('.editorial-hero--studio');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const gap = 19;
+    const radius = 1.45;
+    const angle = 10 * Math.PI / 180;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    let width = 0;
+    let height = 0;
+    let grid = [];
+    let pointer;
+    let startedAt;
+    let animation;
+    let visible = !('IntersectionObserver' in window);
+
+    function draw(elapsed = 0) {
+        heroContext.clearRect(0, 0, width, height);
+        heroContext.fillStyle = 'rgba(82,101,232,.34)';
+        heroContext.beginPath();
+        const motionStrength = Math.min(1, elapsed / 450);
+        const phase = elapsed * .00072;
+
+        for (const point of grid) {
+            let x = point.x;
+            let y = point.y;
+
+            if (motionStrength) {
+                y += Math.sin(point.x * .009 + point.y * .013 + phase) * 5 * motionStrength;
+                if (pointer) {
+                    const dx = x - pointer.x;
+                    const dy = y - pointer.y;
+                    const distance = Math.hypot(dx, dy);
+                    if (distance > 0 && distance < 115) {
+                        const force = (1 - distance / 115) * 15 * motionStrength;
+                        x += dx / distance * force;
+                        y += dy / distance * force;
+                    }
+                }
+            }
+
+            heroContext.moveTo(x + radius, y);
+            heroContext.arc(x, y, radius, 0, 2 * Math.PI);
+        }
+
+        heroContext.fill();
+    }
+
+    function animate(timestamp) {
+        startedAt ??= timestamp;
+        draw(timestamp - startedAt);
+        field.classList.add('is-drawing');
+        animation = requestAnimationFrame(animate);
+    }
+
+    function resize() {
+        width = field.clientWidth;
+        height = field.clientHeight;
+        const pixelRatio = Math.min(devicePixelRatio || 1, 2);
+        heroCanvas.width = Math.round(width * pixelRatio);
+        heroCanvas.height = Math.round(height * pixelRatio);
+        heroContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+        const centerX = width / 2;
+        const centerY = height / 2;
+        // Cover all four canvas corners after rotation.
+        const halfColumns = Math.ceil((centerX * cos + centerY * sin) / gap) + 1;
+        const halfRows = Math.ceil((centerY * cos + centerX * sin) / gap) + 1;
+        grid = [];
+
+        for (let row = -halfRows; row <= halfRows; row++) {
+            for (let column = -halfColumns; column <= halfColumns; column++) {
+                grid.push({
+                    x: centerX + gap * (column * cos - row * sin),
+                    y: centerY + gap * (column * sin + row * cos)
+                });
+            }
+        }
+
+        draw();
+    }
+
+    function updateMotion() {
+        cancelAnimationFrame(animation);
+        startedAt = undefined;
+        field.classList.remove('is-drawing');
+
+        if (visible && !motion.matches && width && height) {
+            animation = requestAnimationFrame(animate);
+        }
+    }
+
+    hero.addEventListener('pointermove', event => {
+        const bounds = field.getBoundingClientRect();
+        pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { pointer = undefined; }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(field);
+    else window.addEventListener('resize', resize, { passive: true });
+    motion.addEventListener('change', updateMotion);
+
+    resize();
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            updateMotion();
+        }).observe(field);
+    } else {
+        updateMotion();
+    }
 }

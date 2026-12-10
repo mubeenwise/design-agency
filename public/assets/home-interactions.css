@@ -363,12 +363,6 @@
   box-shadow: 0 0 0 2px #5364d42e;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .studio-hero-particles {
-    background: radial-gradient(circle, #5265e850 1.45px, transparent 1.8px) center / 19px 19px;
-  }
-}
-
 .engagement-fit {
   display: flex;
   flex-wrap: wrap;
