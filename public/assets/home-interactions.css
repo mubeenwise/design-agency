@@ -266,7 +266,7 @@
 .engagement-mark--partner i + i { margin-left: -9px; }
 .engagement-mark--partner i:last-child { background: var(--graphic-ink); }
 
-.engagement-compare { margin-top: 18px; border-block: 1px solid var(--line); }
+.engagement-compare { margin-top: 18px; border-block-start: 1px solid var(--line); }
 .engagement-compare summary {
   display: flex;
   justify-content: space-between;
@@ -351,4 +351,59 @@
 @media (prefers-reduced-motion: reduce) {
   .engagement-compare summary span,
   #main .home-services .decision-grid > a > b span { transition: none; }
+}
+
+/* Keep a visible pointer to the case study the visitor just selected. */
+#main .hero-project-slider.has-interacted .hero-project-card.is-active {
+  border-color: var(--graphic-ink);
+  outline: 2px solid var(--graphic-ink);
+  outline-offset: -2px;
+}
+#main .hero-project-slider.is-scrolling .hero-project-card.is-active {
+  box-shadow: 0 0 0 2px #5364d42e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-hero-particles {
+    background: radial-gradient(circle, #5265e850 1.45px, transparent 1.8px) center / 19px 19px;
+  }
+}
+
+.engagement-fit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+.engagement-fit legend { margin-bottom: 9px; font-weight: 650; }
+.engagement-fit label { position: relative; cursor: pointer; }
+.engagement-fit input { position: absolute; opacity: 0; }
+.engagement-fit label span {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: var(--type-caption);
+}
+.engagement-fit input:checked + span { border-color: var(--graphic-ink); color: var(--graphic-ink); background: var(--graphic-tint); }
+.engagement-fit input:focus-visible + span { outline: 2px solid var(--graphic-ink); outline-offset: 3px; }
+
+.engagement-comparison { display: grid; gap: 8px; border: 0; padding: 0 0 16px; }
+.engagement-comparison > .engagement-option {
+  align-items: center;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: var(--content-radius);
+}
+.engagement-option dt { display: grid; gap: 6px; }
+.engagement-option dt a:hover { color: var(--graphic-ink); }
+.engagement-compare:has([value="project"]:checked) .engagement-option--project,
+.engagement-compare:has([value="embedded"]:checked) .engagement-option--embedded,
+.engagement-compare:has([value="partner"]:checked) .engagement-option--partner {
+  border-color: var(--graphic-ink);
+  box-shadow: inset 3px 0 var(--graphic-ink);
 }

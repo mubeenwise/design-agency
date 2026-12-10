@@ -10,10 +10,67 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     }, { threshold: .3 });
     document.querySelectorAll('.service-art, .delivery-journey').forEach(art => illustrationObserver.observe(art));
 }
-const heroSlider=document.querySelector('#hero-project-slider'), heroSlides=[...(heroSlider?.querySelectorAll('.hero-project-card')||[])], heroDots=[...document.querySelectorAll('[data-hero-index]')];
-let heroCurrent=0;
-function showHeroSlide(index){if(!heroSlider||!heroSlides.length)return;heroCurrent=(index+heroSlides.length)%heroSlides.length;heroSlides[heroCurrent].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest',inline:'nearest'});heroSlides.forEach((slide,i)=>slide.classList.toggle('is-active',i===heroCurrent));heroDots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===heroCurrent)));}
-document.querySelectorAll('[data-hero-slide]').forEach(button=>button.addEventListener('click',()=>showHeroSlide(heroCurrent+(button.dataset.heroSlide==='next'?1:-1))));heroDots.forEach(dot=>dot.addEventListener('click',()=>showHeroSlide(Number(dot.dataset.heroIndex))));
+const heroSlider = document.querySelector('#hero-project-slider');
+
+if (heroSlider) {
+    const slides = [...heroSlider.querySelectorAll('.hero-project-card')];
+    const dots = [...document.querySelectorAll('[data-hero-index]')];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let navigating = false;
+    let settleTimer;
+    let frame;
+
+    function highlight(index) {
+        current = index;
+        heroSlider.classList.add('has-interacted');
+        slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+        dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
+    }
+
+    function settle() {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+            navigating = false;
+            heroSlider.classList.remove('is-scrolling');
+        }, 160);
+    }
+
+    function showSlide(index) {
+        const next = (index + slides.length) % slides.length;
+        const target = slides[next];
+        navigating = true;
+        highlight(next);
+        heroSlider.classList.add('is-scrolling');
+        heroSlider.scrollTo({
+            left: heroSlider.scrollLeft + target.getBoundingClientRect().left - heroSlider.getBoundingClientRect().left - 2,
+            behavior: reducedMotion.matches ? 'instant' : 'smooth'
+        });
+        settle();
+    }
+
+    heroSlider.addEventListener('scroll', () => {
+        heroSlider.classList.add('is-scrolling');
+        settle();
+        if (navigating || frame) return;
+        frame = requestAnimationFrame(() => {
+            frame = undefined;
+            if (navigating) return;
+            const edge = heroSlider.getBoundingClientRect().left + 2;
+            const values = slides.map(slide => Math.abs(slide.getBoundingClientRect().left - edge));
+            highlight(values.indexOf(Math.min(...values)));
+        });
+    }, { passive: true });
+
+    for (const event of ['pointerdown', 'wheel']) {
+        heroSlider.addEventListener(event, () => { navigating = false; }, { passive: true });
+    }
+
+    document.querySelectorAll('[data-hero-slide]').forEach(button => {
+        button.addEventListener('click', () => showSlide(current + (button.dataset.heroSlide === 'next' ? 1 : -1)));
+    });
+    dots.forEach(dot => dot.addEventListener('click', () => showSlide(Number(dot.dataset.heroIndex))));
+}
 document.querySelectorAll('.design-compare').forEach(compare=>{
     const choices=[...compare.querySelectorAll('[data-compare-choice]')];
     const panels=[...compare.querySelectorAll('[data-compare-panel]')];
@@ -53,5 +110,5 @@ if(heroCanvas && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  resize();window.addEventListener('resize',resize,{passive:true});
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top}},{passive:true});
  hero.addEventListener('pointerleave',()=>{pointer={x:-1000,y:-1000}},{passive:true});
- const draw=()=>{ctx.clearRect(0,0,w,h);frame+=.012;const gap=19;for(let y=12;y<h;y+=gap){for(let x=12;x<w;x+=gap){let wave=Math.sin(x*.009+y*.013+frame)*5;let dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);let force=Math.max(0,1-dist/115)*15;ctx.fillStyle='rgba(82,101,232,.19)';ctx.beginPath();ctx.arc(x+(dist?dx/dist*force:0),y+wave+(dist?dy/dist*force:0),1.15,0,Math.PI*2);ctx.fill();}}requestAnimationFrame(draw)};draw();
+ const draw=()=>{ctx.clearRect(0,0,w,h);frame+=.012;const gap=19;for(let y=12;y<h;y+=gap){for(let x=12;x<w;x+=gap){let wave=Math.sin(x*.009+y*.013+frame)*5;let dx=x-pointer.x,dy=y-pointer.y,dist=Math.hypot(dx,dy);let force=Math.max(0,1-dist/115)*15;ctx.fillStyle='rgba(82,101,232,.34)';ctx.beginPath();ctx.arc(x+(dist?dx/dist*force:0),y+wave+(dist?dy/dist*force:0),1.45,0,Math.PI*2);ctx.fill();}}requestAnimationFrame(draw)};draw();
 }
