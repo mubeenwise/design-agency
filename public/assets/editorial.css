@@ -641,6 +641,7 @@ h3 { font-size:var(--type-h3); line-height:1.16; letter-spacing:-.025em; }
 .hero-proof .proof-grid strong { font-size: var(--type-metric); font-size: clamp(1rem, 16cqi, 2.35rem); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hero-proof .proof-grid small { align-items: start; padding-top: 14px; gap: 6px; }
 .hero-proof .proof-grid small img { display: block; width: auto; height: 19px; max-width: min(100%, 138px); object-fit: contain; object-position: left; }
+.hero-proof .proof-grid small .proof-brand { color: var(--ink); font-size: 1rem; font-weight: 750; line-height: 19px; }
 .hero-proof .proof-grid em { right: 12px; bottom: 12px; }
 .hero-projects { border-top: 1px solid var(--line); padding-block: var(--space-section); }
 .hero-projects-head h2 { font-size: var(--type-h2); }
