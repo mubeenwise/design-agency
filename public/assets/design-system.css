@@ -122,6 +122,24 @@ body :is(.header nav, .mobile-menu, .footer-directory a, .footer-bottom) {
   letter-spacing: -.022em;
 }
 
+/* The homepage header and content use the same outer edges. */
+.studio-home {
+  --home-shell-width: min(1200px, calc(100% - 2 * var(--page-gutter)));
+}
+
+.studio-home .header > .nav { width: var(--home-shell-width); }
+
+@media (min-width: 721px) {
+  .studio-home .header > .nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .studio-home .nav > .logo { grid-column: 1; justify-self: start; }
+  .studio-home .nav > nav { grid-column: 2; }
+  .studio-home .nav > .button { grid-column: 3; justify-self: end; }
+}
+
 /* One page surface. Art and media retain their own framing. */
 #main > section {
   background: var(--paper);
@@ -140,7 +158,7 @@ body :is(.header nav, .mobile-menu, .footer-directory a, .footer-bottom) {
 
 .studio-home #main > section:not(.experience-strip) > .wrap,
 .studio-home #main > .experience-strip > .wrap > h2 {
-  width: min(1200px, calc(100% - 2 * var(--page-gutter)));
+  width: var(--home-shell-width);
 }
 
 .studio-home #main > section + section > .wrap {
@@ -156,7 +174,7 @@ body :is(.header nav, .mobile-menu, .footer-directory a, .footer-bottom) {
 }
 
 .studio-home #main > .experience-strip > .wrap::before {
-  width: min(1200px, calc(100% - 2 * var(--page-gutter)));
+  width: var(--home-shell-width);
   margin-inline: auto;
 }
 
@@ -275,3 +293,40 @@ body :is(.header nav, .mobile-menu, .footer-directory a, .footer-bottom) {
 .unified-footer .footer-directory a:hover{color:#fff;text-decoration:underline}
 .unified-footer .footer-brand p{color:#c3c9d8}
 @media(max-width:760px){.unified-footer-intro{grid-template-columns:1fr;gap:12px;padding-block:58px 42px}.unified-footer-orbit{min-height:155px;justify-items:start;padding-left:12px}.unified-footer-orbit::before{width:155px;left:0}.unified-footer-orbit::after{width:115px;left:20px}.unified-orbit-dot{left:137px;right:auto;top:18%}.studio-home .unified-footer-message h2{font-size:clamp(2.3rem,9vw,3.4rem)}}
+
+.office-pair,
+.office-city {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  white-space: nowrap;
+}
+
+.office-flag {
+  width: 20px;
+  height: 12px;
+  flex: none;
+  object-fit: contain;
+}
+
+#main .studio-hero-copy .eyebrow > .office-pair {
+  display: inline-flex;
+  color: var(--muted);
+}
+
+#main .studio-hero-copy .office-pair span {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+#main .hero-proof .proof-grid--cards strong { white-space: normal; }
+
+@media (max-width: 720px) {
+  #main .studio-hero-copy .eyebrow > .office-pair {
+    flex-basis: 100%;
+    padding-left: 0;
+    border: 0;
+  }
+}
