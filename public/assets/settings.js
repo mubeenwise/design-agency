@@ -1,2 +1,4 @@
-// Set the studio business inbox to enable email drafts in the project planner.
-const studioContact = { email: "" };
+// Use the studio’s public business address and approved booking page.
+const studioContact = { email: "", bookingUrl: "" };
+// Add approved quotes with quote, name, role, and company fields.
+const studioTestimonials = [];
