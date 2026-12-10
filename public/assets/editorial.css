@@ -2062,3 +2062,42 @@ h3 { font-size:var(--type-h3); line-height:1.2; }
 @media (prefers-reduced-motion: reduce) {
   .editorial-hero--studio > .studio-hero-dotfield { animation: none; will-change: auto; }
 }
+
+/* Home: moving client strip, refined project cards and an interactive hero. */
+.studio-hero-copy .hero-lede { margin-left:0; margin-right:0; text-align:left; }
+.hero-clutch-proof { width:min(100%, 390px); }
+.studio-hero-particles { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+.hero-project-image { padding:0; height:clamp(190px,18vw,240px); background:#ecebe6; }
+.hero-project-image img { width:100%; height:100%; max-height:none; object-fit:contain; padding:16px; filter:none; }
+.hero-project-image--analytics img { mix-blend-mode:multiply; }
+.hero-project-image small { z-index:2; max-width:calc(100% - 24px); }
+.hero-project-copy { min-height:210px; }
+.hero-project-copy strong { max-width:none; font-size:clamp(1.12rem,1.35vw,1.35rem); }
+.hero-project-copy i { align-self:flex-start; position:static; width:auto; height:auto; background:none; border:0; }
+.logo-marquee { overflow-x:auto; overflow-y:hidden; margin-top:25px; scrollbar-width:thin; mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); }
+.experience-strip .client-logos--merged { display:flex; width:max-content; gap:8px; margin:0; animation:logo-scroll 70s linear infinite; }
+.experience-strip .client-logos--merged:hover,.experience-strip .client-logos--merged:focus-within { animation-play-state:paused; }
+.experience-strip .client-logos--merged .client-logo { display:flex; width:165px; min-width:165px; min-height:100px; padding:18px; border:0; border-radius:0; background:transparent; box-shadow:none; filter:grayscale(1); opacity:.7; }
+.experience-strip .client-logos--merged .client-logo img { max-width:135px; max-height:54px; object-fit:contain; }
+@keyframes logo-scroll { to { transform:translateX(-50%); } }
+.footer-feature { display:flex; justify-content:space-between; align-items:end; gap:30px; padding-block:70px; border-bottom:1px solid #ffffff30; }
+.footer-feature-kicker { color:#aeb9ff; font-size:.75rem; font-weight:700; letter-spacing:.12em; }
+.footer-feature h2 { max-width:none; margin:16px 0; color:white; font-size:clamp(2.8rem,6vw,5.5rem); line-height:.98; }
+.footer-feature h2 em { color:#aeb9ff; font-style:normal; }
+.footer-feature p { max-width:45ch; color:#c3c9d8; }
+.footer-feature-button { display:inline-flex; align-items:center; gap:38px; padding:18px 22px; border-radius:12px; background:#c5cdff; color:#171b26; font-weight:700; white-space:nowrap; }
+.footer-feature-button:hover { background:#fff; text-decoration:none; }
+@media(max-width:760px) { .hero-project-image { height:210px; } .footer-feature { align-items:flex-start; flex-direction:column; padding-block:48px; } .hero-clutch-proof { width:min(100%, 372px); } }
+@media(prefers-reduced-motion:reduce) { .experience-strip .client-logos--merged { animation:none; } }
+
+/* Full-width client carousel and compact review badge. */
+.experience-strip > .wrap { width:100%; max-width:none; }
+.experience-strip > .wrap > h2 { width:min(1200px,calc(100% - 64px)); margin-inline:auto; }
+.logo-marquee { width:100%; }
+.hero-clutch-badge { width:38px; height:43px; flex-basis:38px; font-size:.68rem; }
+.hero-clutch-rating > strong { font-size:1.16rem; }
+.hero-clutch-stars { font-size:.92rem; }
+.hero-clutch-name { font-size:.75rem; }
+.hero-clutch-copy p { font-size:.72rem; }
+.hero-clutch-copy small { font-size:.6rem; }
+@media(max-width:760px) { .experience-strip > .wrap > h2 { width:calc(100% - 36px); } .hero-clutch-badge { width:34px; height:39px; flex-basis:34px; font-size:.62rem; } .hero-clutch-rating > strong { font-size:1.05rem; } .hero-clutch-stars { font-size:.86rem; } }
